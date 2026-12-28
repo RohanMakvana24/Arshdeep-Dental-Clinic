@@ -108,9 +108,6 @@ export default function WhiteningSection() {
           />
         </div>
       </div>
-      <div className="band" data-walker aria-hidden="true">
-        <svg />
-      </div>
     </section>
   );
 }

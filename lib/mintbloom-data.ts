@@ -10,20 +10,11 @@ export const IMAGES = {
 export type ThemeId = 'mint' | 'dark' | 'ocean' | 'blossom' | 'sand';
 
 export const THEME_OPTIONS: { id: ThemeId; name: string }[] = [
-  { id: 'mint', name: 'Mint' },
+  { id: 'mint', name: 'Burgundy' },
   { id: 'dark', name: 'Dark' },
   { id: 'ocean', name: 'Ocean' },
   { id: 'blossom', name: 'Blossom' },
   { id: 'sand', name: 'Sand' },
-];
-
-export const TRUST_ITEMS = [
-  'Most PPO plans accepted',
-  'HSA & FSA cards',
-  '0% instalments',
-  'Evening & Saturday hours',
-  'Sedation on request',
-  'Step-free access',
 ];
 
 export interface TreatmentCard {

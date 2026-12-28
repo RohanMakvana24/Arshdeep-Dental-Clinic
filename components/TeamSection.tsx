@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import DentistLanyard from './DentistLanyard';
 import { TEAM_MEMBERS } from '@/lib/mintbloom-data';
 
 function BadgeIllustratedPortrait({
@@ -74,7 +75,44 @@ export default function TeamSection() {
         </div>
 
         <div className="rope" data-rope aria-hidden="true">
-          <svg />
+          <svg>
+            <defs>
+              <linearGradient id="brush-rose" x2="0" y2="1">
+                <stop stopColor="#f39bb8" />
+                <stop offset=".38" stopColor="#bc2457" />
+                <stop offset="1" stopColor="#76062e" />
+              </linearGradient>
+            </defs>
+            <g fill="none" strokeLinecap="round">
+              <path data-paste stroke="#e4afc0" strokeWidth="18" pathLength="1" />
+              <path data-paste stroke="white" strokeWidth="15" pathLength="1" />
+              <path data-paste stroke="url(#brush-rose)" strokeWidth="6" pathLength="1" />
+              <path data-foam stroke="#f9e6ee" strokeWidth="19" pathLength="1" />
+              <path data-foam stroke="white" strokeWidth="13" pathLength="1" />
+            </g>
+            <g data-bubbles fill="white" stroke="#ebc3d1">
+              {Array.from({ length: 90 }, (_, i) => (
+                <circle key={i} style={{ display: "none" }} r={3 + (i * 7) % 6} />
+              ))}
+            </g>
+            <g data-tube transform="translate(-300 0)">
+              <g transform="rotate(18)">
+                <path d="M-24 -10H0V10H-24Z" fill="white" stroke="#d4a0b2" />
+                <path d="M-145 -24L-40 -19L-18 -9V9L-40 19L-145 24Z" fill="url(#brush-rose)" />
+                <path d="M-140 -17L-48 -13" stroke="white" strokeWidth="4" opacity=".55" />
+                <path d="M-135 -24V24M-129 -24V24" stroke="#fae2ea" strokeWidth="3" />
+                <use href="#i-tooth" x="-87" y="-11" width="18" height="22" color="white" />
+              </g>
+            </g>
+            <g data-brush transform="translate(-300 0)">
+              <g transform="rotate(-12)">
+                <path d="M-22 -20V0H22V-20" fill="white" stroke="#d3a2b4" />
+                <path d="M-17 -19V0M-9 -19V0M0 -19V0M9 -19V0M17 -19V0" stroke="#edaac0" strokeWidth="4" />
+                <path d="M-22 -29H46Q66 -29 78 -36L160 -40Q182 -40 178 -23Q176 -16 160 -17L80 -19L45 -16H-22Q-34 -22 -22 -29" fill="url(#brush-rose)" />
+                <path d="M89 -30L159 -33" stroke="white" opacity=".7" strokeLinecap="round" strokeWidth="4" />
+              </g>
+            </g>
+          </svg>
         </div>
 
         <ul className="badges">
@@ -84,6 +122,7 @@ export default function TeamSection() {
               className={`badge badge--${member.variant}`}
               style={{ '--tone': member.tone, '--lan': member.lan } as CSSProperties}
             >
+              <DentistLanyard member={member} />
               <div className="badge__body">
                 <svg className="badge__clasp" viewBox="0 0 30 46" aria-hidden="true">
                   <use href="#i-clasp" />

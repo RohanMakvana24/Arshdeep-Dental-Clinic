@@ -150,9 +150,6 @@ export default function FaqAndSosSection() {
             })}
           </div>
         </div>
-        <div className="band" data-relief aria-hidden="true">
-          <svg />
-        </div>
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>

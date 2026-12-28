@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { BOOKING_TIMES, IMAGES } from '@/lib/mintbloom-data';
-import ToothMascotSvg from './ToothMascotSvg';
+import Image from 'next/image';
+import { ArrowUp, ArrowRight, CalendarDays, Clock, MapPin, Phone, Users } from 'lucide-react';
+
+const clinicAddress = '32–33, Ambika Nagar Complex, Raiya Circle, Rajkot – 360007';
+const directions = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(clinicAddress);
 
 interface DayOption {
   iso: string;
@@ -211,85 +215,62 @@ export default function BookingAndFooter() {
       </section>
 
       <footer className="foot">
-        <div className="wrap">
-          <div className="fx-tooth foot__tooth" data-mascot aria-hidden="true">
-            <ToothMascotSvg idPrefix="ft" />
-          </div>
-          <h2 className="foot__big">
-            Ready when your <em>smile</em> is.
-          </h2>
+        <div className="foot__inner">
           <div className="foot__row">
-            <a className="spin" href="#book" aria-label="Book a visit">
-              <svg className="spin__ring" viewBox="0 0 136 136" aria-hidden="true">
-                <path
-                  id="spin-path"
-                  d="M68 12a56 56 0 1 1 0 112a56 56 0 1 1 0-112"
-                  fill="none"
-                />
-                <text>
-                  <textPath href="#spin-path" textLength="345" lengthAdjust="spacing">
-                    Book · Smile · Repeat · Book · Smile · Repeat ·
-                  </textPath>
-                </text>
-              </svg>
-              <span className="spin__core">
-                <svg aria-hidden="true">
-                  <use href="#i-tooth" />
+            <div className="foot__invite">
+              <h2>
+                <svg viewBox="0 0 64 72" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M41 12C26 7 15 -4 6 10C-1 22 11 38 13 53C16 72 21 72 25 54C29 39 35 39 39 54C43 72 48 72 51 53C53 38 65 22 58 10C50 -3 38 7 23 12" />
                 </svg>
-              </span>
-            </a>
-            <nav className="foot__cols" aria-label="Footer">
-              <div>
-                <h3>Treatments</h3>
-                <ul>
-                  <li>
-                    <a href="#treatments">Check-ups</a>
-                  </li>
-                  <li>
-                    <a href="#whitening">Whitening</a>
-                  </li>
-                  <li>
-                    <a href="#treatments">Aligners</a>
-                  </li>
-                </ul>
+                <span>Arshdeep <strong>Dental Clinic</strong></span>
+              </h2>
+              <p>Complete dental care with modern technology, experienced doctors and a patient-first approach.</p>
+              <div className="foot__actions">
+                <a href="tel:+918511111566" aria-label="Call the clinic"><Phone /></a>
+                <a href={directions} aria-label="Get directions"><MapPin /></a>
+                <a href="#team" aria-label="Meet our dentists"><Users /></a>
+                <a href="#book" aria-label="Book a visit"><CalendarDays /></a>
               </div>
-              <div>
-                <h3>Clinic</h3>
-                <ul>
-                  <li>
-                    <a href="#team">Dentists</a>
-                  </li>
-                  <li>
-                    <a href="#visit">First visit</a>
-                  </li>
-                  <li>
-                    <a href="#book">Book</a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3>Patients</h3>
-                <ul>
-                  <li>
-                    <a href="#pricing">Membership</a>
-                  </li>
-                  <li>
-                    <a href="#faq">FAQ</a>
-                  </li>
-                  <li>
-                    <a href="tel:+15550192299">Emergencies</a>
-                  </li>
-                </ul>
-              </div>
+            </div>
+            <nav className="foot__links" aria-label="Dental treatments">
+              <h3>Treatments</h3>
+              <a href="#treatments">Dental Implants</a>
+              <a href="#treatments">Check-ups &amp; Cleaning</a>
+              <a href="#treatments">Clear Aligners</a>
+              <a href="#whitening">Teeth Whitening</a>
+              <a href="#care">Kids’ Dentistry</a>
+              <a href="#treatments">All Treatments</a>
             </nav>
+            <nav className="foot__links" aria-label="Clinic">
+              <h3>Clinic</h3>
+              <a href="#care">Who We Treat</a>
+              <a href="#team">Our Dentists</a>
+              <a href="#visit">First Visit</a>
+              <a href="#pricing">Membership</a>
+              <a href="#faq">FAQs</a>
+            </nav>
+            <div className="foot__contact">
+              <h3>Contact</h3>
+              <a href={directions}><MapPin aria-hidden="true" />{clinicAddress}</a>
+              <a href="tel:+918511111566"><Phone aria-hidden="true" />+91 85111 11566</a>
+              <a href="tel:+919428038369"><Phone aria-hidden="true" />+91 94280 38369</a>
+              <p><Clock aria-hidden="true" />Mon – Sat: 9 AM – 1 PM<br />4:30 PM – 9 PM</p>
+            </div>
+            <div className="foot__art" aria-hidden="true">
+              <Image src="/images/footer-molar.webp" alt="" width={640} height={640} sizes="(max-width: 760px) 38vw, 20vw" />
+            </div>
+          </div>
+          <div className="foot__appointment">
+            <CalendarDays aria-hidden="true" />
+            <div>
+              <h3>Book Your Dental Appointment Today</h3>
+              <p>Choose a day and time for your visit.</p>
+            </div>
+            <a href="#book">Book a Visit <ArrowRight aria-hidden="true" /></a>
           </div>
           <div className="foot__base">
-            <span>© 2026 Arshdeep Dental Clinic</span>
-            <p>
-              <a href="#top">Privacy</a>
-              <a href="#top">Terms</a>
-              <a href="#top">Accessibility</a>
-            </p>
+            <span>© 2026 Arshdeep Dental Clinic. All Rights Reserved.</span>
+            <a href="#top" aria-label="Back to top"><ArrowUp /></a>
           </div>
         </div>
       </footer>
