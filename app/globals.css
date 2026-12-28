@@ -701,127 +701,20 @@ main>section{position:relative;overflow-x:clip}
 
 /* Footer */
 #book { padding-bottom: clamp(18px, 2vw, 36px); }
-.foot {
-  --rose: var(--clinic-burgundy);
-  --divider: #ede7e9;
-  color: var(--clinic-navy);
-  background: linear-gradient(var(--bg), #fffdf9 72px);
-  overflow: hidden;
-  font-size: clamp(14px, 1vw, 17px);
-  font-weight: 550;
+.clinic-envelope .stt-flap { padding-top: 94px; }
+.clinic-envelope .stt-dock-b { height: calc(var(--r) * 4.6); }
+.clinic-envelope .stt-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: .6em 1.2em;
 }
-.foot__inner { width: min(90%, 1620px); margin: auto; }
-.foot__row {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr .82fr 1.1fr 1.1fr;
-  gap: 3%;
-  padding-block: clamp(64px, 8vw, 145px) clamp(32px, 3vw, 60px);
-  border-bottom: 1px solid var(--divider);
+.clinic-envelope .stt-sign-text {
+  font-style: italic;
+  font-size: clamp(32px, 4.2vw, 68px);
+  color: #ffd3e3;
 }
-.foot__invite { border-right: 1px solid var(--divider); padding-right: 9%; }
-.foot__invite h2 {
-  display: flex;
-  align-items: center;
-  gap: .4em;
-  font-size: clamp(22px, 1.78vw, 34px);
-  font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1.18;
-}
-.foot__invite h2 svg { width: 2.18em; color: var(--rose); flex: none; }
-.foot__invite strong { display: block; color: var(--rose); }
-.foot__invite p { margin-block: 1.6em; max-width: 29ch; color: #465057; font-size: 1.05em; }
-.foot__actions { display: flex; gap: .65em; }
-.foot__actions a, .foot__base a {
-  display: grid;
-  place-items: center;
-  width: clamp(38px, 3vw, 50px);
-  aspect-ratio: 1;
-  background: #faf8f9;
-  border: 1px solid var(--divider);
-  border-radius: 50%;
-  transition: transform .3s, background .3s, color .3s;
-}
-.foot__actions svg, .foot__base svg { width: 1.2em; }
-.foot h3 { color: var(--rose); font-size: 1.26em; font-weight: 800; letter-spacing: -.03em; }
-.foot__links, .foot__contact { display: flex; flex-direction: column; align-items: flex-start; gap: .83em; }
-.foot__contact { gap: 1.3em; }
-.foot__links h3 { margin-bottom: .42em; }
-.foot__links a, .foot__contact :is(a,p) { display: flex; align-items: flex-start; gap: .85em; line-height: 1.48; }
-.foot__links a::before { content: '→'; color: var(--rose); transition: transform .25s; }
-.foot__links a:hover::before { transform: translateX(4px); }
-.foot__links a:hover, .foot__contact a:hover { color: var(--rose); }
-.foot__contact svg { flex: none; color: var(--rose); width: 1.35em; }
-.foot__art { position: relative; align-self: center; isolation: isolate; }
-.foot__art::before {
-  content: '';
-  position: absolute;
-  inset: -18%;
-  z-index: -1;
-  background: radial-gradient(ellipse, #f6dce4 0%, #fae9eb 35%, transparent 70%);
-  animation: halo 5s ease-in-out infinite alternate;
-}
-@keyframes halo { from { opacity: .65; } to { opacity: 1; } }
-.foot__art img { height: auto; width: 112%; max-width: none; margin: 8% 0 -8% -5%; filter: drop-shadow(0 12px 8px #542d321a); }
-.foot__appointment {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2em;
-  width: fit-content;
-  margin: 1.5em auto;
-  padding: 1.35em 2em;
-  border: 1px solid #f5edf0;
-  border-radius: 3em;
-  background: #fffcfdec;
-  box-shadow: 0 6px 28px #49162908;
-}
-.foot__appointment > svg { color: var(--rose); width: 3em; height: 3em; }
-.foot__appointment h3 { color: inherit; margin-bottom: .25em; }
-.foot__appointment div { padding-right: 4vw; border-right: 1px solid #ddd4d7; }
-.foot__appointment a {
-  display: inline-flex;
-  align-items: center;
-  gap: 1em;
-  border-radius: 4em;
-  padding: .95em 1.85em;
-  color: white;
-  background: var(--rose);
-  font-weight: 750;
-  white-space: nowrap;
-  transition: transform .3s;
-}
-.foot__base { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--divider); padding: 1.4em 0; font-size: .94em; }
-.foot__base a { flex: none; border-color: var(--rose); color: var(--rose); }
-.foot :is(.foot__base,.foot__actions,.foot__appointment) a:hover { background: #73072d; color: white; transform: translateY(-3px); }
-.foot a:focus-visible { outline: 3px solid var(--rose); }
-@media (max-width: 1120px) {
-  .foot__row { grid-template-columns: 1fr 1fr 1.25fr; gap: 36px 4%; }
-  .foot__invite { grid-column: span 2; border: 0; }
-  .foot__invite p { max-width: 40ch; }
-  .foot__art { grid-column: 3; grid-row: 1; width: min(100%, 220px); justify-self: center; }
-}
-@media (max-width: 720px) {
-  .foot__row { grid-template-columns: 1fr 1fr; position: relative; }
-  .foot__invite { padding: 0; }
-  .foot__invite p { width: 58%; font-size: 14px; margin-block: 1em; }
-  .foot__art { position: absolute; width: 37%; right: 0; top: 108px; grid-area: auto; }
-  .foot__contact { grid-column: span 2; gap: 1em; }
-  .foot__links a { gap: .4em; }
-  .foot__appointment {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    padding: 18px;
-    border-radius: 22px;
-    width: 100%;
-  }
-  .foot__appointment > svg { width: 30px; height: 30px; }
-  .foot__appointment a { grid-column: 1 / -1; justify-content: center; }
-  .foot__appointment div { padding: 0; border: none; }
-  .foot__appointment h3 { line-height: 1.25; }
-  .foot__base { font-size: 12px; }
-}
+.clinic-envelope .stt-contacts { max-width: 38em; }
+.clinic-envelope .stt-body :focus-visible { outline-color: #ffd3e3; }
 
 /* ---- extra motion: everything below only applies while html has .motion ---- */
 /* theme change opens as a circle from the theme button */

@@ -36,7 +36,7 @@ async function createPrints(member, accent) {
       const scale = Math.max(576 / photo.width, 440 / photo.height);
       const width = photo.width * scale;
       const height = photo.height * scale;
-      ctx.drawImage(photo, 320 - width / 2, 185 - (height - 440) * .16, width, height);
+      ctx.drawImage(photo, 320 - width / 2, 185, width, height);
     } catch {
       // Initials remain visible if the portrait is unavailable.
     }

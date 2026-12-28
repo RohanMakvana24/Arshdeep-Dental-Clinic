@@ -479,21 +479,6 @@ export default function MintbloomMotion() {
         );
       });
 
-      // 13. FOOTER
-      const foot = $('.foot');
-      if (foot) {
-        const reveal = gsap.timeline({
-          scrollTrigger: { trigger: foot, start: 'top bottom', end: 'bottom bottom', scrub: .5 },
-        });
-        reveal
-          .from($$('.foot__invite, .foot__links, .foot__contact', foot), {
-            y: 30, stagger: .1, duration: .65, ease: 'power2.out',
-          })
-          .from($('.foot__art', foot), {
-            y: 28, scale: .94, duration: 1, ease: 'power2.out',
-          }, 0)
-          .from($('.foot__appointment', foot), { y: 18, duration: .4 }, .55);
-      }
     });
 
       const onLoadRefresh = () => ScrollTrigger.refresh();

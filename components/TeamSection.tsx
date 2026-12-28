@@ -146,11 +146,7 @@ export default function TeamSection() {
                         height="645"
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        style={{
-                          objectPosition: 'center 16%',
-                          transform: 'scale(1.16)',
-                          transformOrigin: 'center 14%',
-                        }}
+                        style={{ objectPosition: 'center top' }}
                       />
                     ) : (
                       <BadgeIllustratedPortrait
