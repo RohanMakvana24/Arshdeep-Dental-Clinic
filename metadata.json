@@ -1,0 +1,6 @@
+{
+  "name": "Mintbloom Dental",
+  "description": "A calm, modern dental studio website with 5 themes, interactive whitening preview, treatment showcase, team badges, membership receipts, and appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
