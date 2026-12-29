@@ -469,3 +469,144 @@ export const EMERGENCY_ITEMS = [
 export const BOOKING_TIMES = ['8:30', '10:00', '11:30', '14:00', '16:30', '18:30'];
 
 export const WAIT_CHART_HEIGHTS = [92, 84, 80, 71, 66, 60, 57, 52, 50, 46, 44, 40];
+
+export interface SymptomZone {
+  id: string;
+  label: string;
+  shortLabel: string;
+  fdi: string;
+  zoneLabel: string;
+  treatment: string;
+  duration: string;
+  urgency: string;
+  urgent?: boolean;
+  note: string;
+  reassurance: string;
+  ctaLabel: string;
+  ctaHref: string;
+  /** X position (0–100%) on the 16:9 studio dental arch render */
+  beamX: number;
+  /** Hotspot X/Y coordinates (0–100%) on the 16:9 studio dental arch render */
+  cx: number;
+  cy: number;
+  accent: string;
+  effect: 'pulse' | 'shimmer' | 'wave' | 'implant' | 'chill' | 'kids';
+}
+
+export const SYMPTOM_ZONES: SymptomZone[] = [
+  {
+    id: 'toothache',
+    label: 'Toothache or throbbing',
+    shortLabel: 'Toothache',
+    fdi: '#36',
+    zoneLabel: 'Lower back molar',
+    treatment: 'Same-day relief & rotary RCT',
+    duration: '30–45 min',
+    urgency: 'Same-day priority',
+    urgent: true,
+    note: 'A dull ache or sharp throb usually points to deep decay or nerve inflammation inside the root.',
+    reassurance: 'We numb the area with gel first and stop the pain in one calm visit.',
+    ctaLabel: 'Request urgent slot',
+    ctaHref: '#book',
+    beamX: 31.5,
+    cx: 31.5,
+    cy: 58.5,
+    accent: '#ff6b7a',
+    effect: 'pulse',
+  },
+  {
+    id: 'sensitivity',
+    label: 'Hot or cold zing',
+    shortLabel: 'Sensitivity',
+    fdi: '#23',
+    zoneLabel: 'Upper canine edge',
+    treatment: 'Enamel seal & desensitizing care',
+    duration: '25 min',
+    urgency: 'This week',
+    note: 'Quick sharp shocks from cold water or chai happen when thin enamel exposes tiny dentin tubules.',
+    reassurance: 'A quick protective coating seals the tooth without drilling.',
+    ctaLabel: 'Book sensitivity check',
+    ctaHref: '#book',
+    beamX: 38.5,
+    cx: 38.5,
+    cy: 41.5,
+    accent: '#7de3ec',
+    effect: 'chill',
+  },
+  {
+    id: 'whitening',
+    label: 'Yellow or stained teeth',
+    shortLabel: 'Stains',
+    fdi: '#11',
+    zoneLabel: 'Upper front enamel',
+    treatment: 'Sensitivity-safe teeth whitening',
+    duration: '60 min',
+    urgency: 'Flexible',
+    note: 'Coffee, tea and everyday wear dull enamel over time, even when teeth are completely healthy.',
+    reassurance: 'Gentle clinical whitening lifts shade in one sitting with minimal sensitivity.',
+    ctaLabel: 'Preview whitening',
+    ctaHref: '#whitening',
+    beamX: 47,
+    cx: 47,
+    cy: 39.5,
+    accent: '#ffe3a3',
+    effect: 'shimmer',
+  },
+  {
+    id: 'gums',
+    label: 'Bleeding or sore gums',
+    shortLabel: 'Gums',
+    fdi: '#24',
+    zoneLabel: 'Upper gumline',
+    treatment: 'Ultrasonic scaling & gum polish',
+    duration: '35 min',
+    urgency: 'This week',
+    note: 'Pink foam while brushing is usually plaque buildup irritating the soft gum margin.',
+    reassurance: 'A gentle warm-water ultrasonic clean calms swelling within days.',
+    ctaLabel: 'Book gentle cleaning',
+    ctaHref: '#book',
+    beamX: 59,
+    cx: 59,
+    cy: 29,
+    accent: '#f5a8c3',
+    effect: 'wave',
+  },
+  {
+    id: 'kids',
+    label: 'Kids’ cavity or check-up',
+    shortLabel: 'Kids’ care',
+    fdi: '#75',
+    zoneLabel: 'Primary milk molar',
+    treatment: 'Playful check-up & sealant',
+    duration: '20 min',
+    urgency: 'Easy visit',
+    note: 'Small spots on milk teeth spread quickly, so catching them early keeps visits short and tear-free.',
+    reassurance: 'No scary language — we explain every tool in kid-friendly words.',
+    ctaLabel: 'Book kids’ visit',
+    ctaHref: '#book',
+    beamX: 61.5,
+    cx: 61.5,
+    cy: 62.5,
+    accent: '#b7f0d3',
+    effect: 'kids',
+  },
+  {
+    id: 'missing',
+    label: 'Missing or cracked tooth',
+    shortLabel: 'Missing tooth',
+    fdi: '#46',
+    zoneLabel: 'Lower arch gap',
+    treatment: 'Guided implant or ceramic crown',
+    duration: 'Scan + plan',
+    urgency: 'Planned visit',
+    note: 'Leaving a gap lets neighbouring teeth drift and puts extra bite pressure on the other side.',
+    reassurance: 'We map your bone in 3D first so every option and price is clear upfront.',
+    ctaLabel: 'Plan implant scan',
+    ctaHref: '#book',
+    beamX: 68.5,
+    cx: 68.5,
+    cy: 58.5,
+    accent: '#9bd8ff',
+    effect: 'implant',
+  },
+];

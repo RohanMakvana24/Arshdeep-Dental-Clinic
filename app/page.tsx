@@ -2,6 +2,7 @@ import SvgSprite from '@/components/SvgSprite';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import TrustAndSay from '@/components/TrustAndSay';
+import SymptomScanner from '@/components/SymptomScanner';
 import TreatmentsSection from '@/components/TreatmentsSection';
 import WhiteningSection from '@/components/WhiteningSection';
 import CareStripsSection from '@/components/CareStripsSection';
@@ -22,6 +23,7 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <TrustAndSay />
+        <SymptomScanner />
         <TreatmentsSection />
         <WhiteningSection />
         <CareStripsSection />
